@@ -111,7 +111,7 @@
     .win pre { padding: 6px 18px 18px; white-space: pre; font: inherit; }
 
     /* 代码编辑器（右上，部分出屏） */
-    .deco-editor { right: -70px; top: 70px; width: 360px; background: #fff; color: #333; border: 1px solid var(--line); transform: rotate(9deg); box-shadow: 0 24px 48px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.04); }
+    .deco-editor { right: -110px; top: 90px; width: 370px; background: #fff; color: #333; border: 1px solid var(--line); transform: rotate(6deg); box-shadow: 0 24px 48px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.04); }
     .deco-editor .win-bar { background: #f7f7f6; border-bottom: 1px solid var(--line); }
     .kw { color: #c2410c; } .an { color: #a16207; } .fn { color: var(--accent); } .st { color: var(--green); } .cm { color: #aaa; font-style: italic; } .nu { color: #7c3aed; }
 
@@ -214,15 +214,15 @@
     /* 商店下载按钮：App Store / Google Play 徽章样式 */
     .store-btn {
       display: inline-flex; align-items: center; gap: 12px;
-      background: #111214; color: #fff; border-radius: 14px;
-      padding: 9px 22px 9px 16px; min-width: 168px;
+      background: #000; color: #fff; border-radius: 10px; border: 1px solid #a6a6a6;
+      padding: 8px 20px 8px 14px; min-width: 168px;
       transition: transform .15s, box-shadow .15s;
     }
     .store-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
     .store-btn svg { width: 28px; height: 28px; flex: none; }
     .store-btn .txt { display: flex; flex-direction: column; line-height: 1.1; }
-    .store-btn small { font-size: 11px; color: rgba(255,255,255,.62); letter-spacing: .01em; }
-    .store-btn b { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
+    .store-btn small { font-size: 11px; color: #fff; letter-spacing: .02em; }
+    .store-btn b { font-size: 21px; font-weight: 500; letter-spacing: -.01em; }
     .btn-line { display: inline-flex; align-items: center; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 12px 22px; font-size: 15px; font-weight: 500; transition: border-color .15s; }
     .btn-line:hover { border-color: var(--ink-3); }
     .btn-line.soon { color: var(--ink-2); border-style: dashed; cursor: default; }
@@ -317,6 +317,36 @@
       background: var(--surface); border: 1px solid var(--line); border-radius: 28px;
     }
     .cta p { color: var(--ink-2); margin: -20px 0 28px; font-size: 17px; }
+    /* ---------- お問い合わせフォーム ---------- */
+    .contact { padding: 72px 56px; }
+    .contact .intro { text-align: center; margin-bottom: 40px; }
+    .contact h2 { margin-top: 20px; }
+    .contact-alt { margin-top: 14px; font-size: 14px; color: var(--ink-3); }
+    .contact-alt a { color: var(--accent); }
+    .cform { display: grid; grid-template-columns: 1fr; gap: 18px; text-align: left; }
+    .cform .full { grid-column: 1 / -1; }
+    .cform label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    .cform .req { font-size: 11px; font-weight: 500; border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
+    .cform .req { background: #fdecec; color: #d63a3a; }
+    .cform input[type=text], .cform input[type=email], .cform select, .cform textarea {
+      width: 100%; font: inherit; font-size: 15px; color: var(--ink); background: var(--bg);
+      border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; transition: border-color .15s, background .15s;
+    }
+    .cform textarea { min-height: 140px; resize: vertical; line-height: 1.7; }
+    .cform input:focus, .cform select:focus, .cform textarea:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px var(--accent-soft); }
+    .agree { display: flex !important; align-items: center; justify-content: center; gap: 8px; font-weight: 500 !important; font-size: 14px !important; color: var(--ink-2); }
+    .agree input { width: 16px; height: 16px; accent-color: var(--ink); }
+    .cform .hp { position: absolute; left: -9999px; }
+    .cform button { grid-column: 1 / -1; justify-self: center; min-width: 200px; justify-content: center; border: 0; cursor: pointer; font-family: inherit; }
+    .cform button[disabled] { opacity: .6; cursor: wait; }
+    .form-msg { font-size: 14px; color: #d63a3a; }
+    .form-done { grid-column: 1 / -1; text-align: center; padding: 48px 16px; }
+    .form-done b { display: block; font-size: 22px; margin-bottom: 10px; }
+    .form-done p { margin: 0 !important; font-size: 15px !important; }
+    @media (max-width: 860px) {
+      .contact { padding: 48px 20px; }
+      .cform { grid-template-columns: 1fr; }
+    }
     footer { max-width: 1120px; margin: 0 auto; padding: 40px 16px 56px; display: flex; justify-content: space-between; color: var(--ink-3); font-size: 14px; }
     footer nav { display: flex; gap: 20px; }
 
@@ -368,8 +398,7 @@
         <a href="#contact">お問い合わせ</a>
       </nav>
       <div class="nav-right">
-        <a class="btn-ghost" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="#contact">お仕事のご相談</a>
+        <a class="btn" href="#contact">お問い合わせ</a>
       </div>
     </header>
   </div>
@@ -389,14 +418,8 @@
         <div class="win-bar"><i></i><i></i><i></i><span>HomeScreen.kt</span></div>
 <pre><span class="an">@Composable</span>
 <span class="kw">fun</span> <span class="fn">HomeScreen</span>(state: <span class="fn">UiState</span>) {
-  <span class="fn">Column</span>(Modifier.<span class="fn">padding</span>(<span class="nu">16</span>.dp)) {
-    <span class="fn">Text</span>(<span class="st">"Hello, KMP 👋"</span>)
-    <span class="kw">if</span> (state.isPro) {
-      <span class="fn">ProBadge</span>()
-    } <span class="kw">else</span> {
-      <span class="fn">Paywall</span>(onBuy = ::<span class="fn">purchase</span>)
-    }
-  }
+  <span class="kw">if</span> (state.isPro) <span class="fn">ProBadge</span>()
+  <span class="kw">else</span> <span class="fn">Paywall</span>(onBuy = ::<span class="fn">purchase</span>)
 }
 <span class="cm">// commonMain · Android + iOS</span></pre>
       </div>
@@ -491,18 +514,29 @@
     </section>
 
     <!-- 联系 -->
-    <section class="cta" id="contact">
-      <span class="badge"><span class="dot"></span>通常 24 時間以内に返信します</span>
-      <h2 style="margin-top:20px">アイデアがあれば、一緒にカタチにしましょう</h2>
-      <p>アプリ開発のご依頼、技術相談、個人開発の雑談でもお気軽にどうぞ。</p>
-      <a class="btn" href="mailto:hello@example.com">メールで連絡する →</a>
+    <section class="cta contact" id="contact">
+      <div class="intro">
+        <span class="badge"><span class="dot"></span>通常 24 時間以内に返信します</span>
+        <h2>お問い合わせ</h2>
+        <div class="contact-alt">メールでのご連絡は <a id="contact-mail" href="#"></a> まで</div>
+      </div>
+
+      <form class="cform" id="contact-form" novalidate>
+        <div class="full"><label for="cf-name">お名前<span class="req">必須</span></label><input id="cf-name" name="お名前" type="text" autocomplete="name" required /></div>
+        <div class="full"><label for="cf-email">メールアドレス<span class="req">必須</span></label><input id="cf-email" name="メールアドレス" type="email" autocomplete="email" required /></div>
+        <div class="full"><label for="cf-body">ご相談内容<span class="req">必須</span></label>
+          <textarea id="cf-body" name="ご相談内容" placeholder="作りたいアプリの概要、対応 OS（iOS / Android）、参考アプリなど" required></textarea></div>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label class="agree full"><input type="checkbox" required />入力内容はご相談への返信のみに使用することに同意します</label>
+        <p class="form-msg full" role="alert" hidden></p>
+        <button class="btn" type="submit">送信する →</button>
+      </form>
     </section>
   </main>
 
   <footer>
     <span>© 2026 OukeApp</span>
     <nav>
-      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
       <a href="#">X / Twitter</a>
       <a href="#">掘金</a>
     </nav>
@@ -574,7 +608,9 @@
         tagline: '運転免許の学科試験対策を、スマホひとつで',
         desc: '仮免・本免の両方に対応した学科の模擬試験アプリ。問題数・制限時間・採点方法は本番と同じなので、すき間時間にくり返し練習できます。登録不要ですぐ使えます。',
         platform: 'iOS · Android', tech: 'Kotlin Multiplatform · Compose', role: 'デザイン + 開発',
-        store: { label: 'App Store', url: 'https://apps.apple.com/us/app/%E5%85%8D%E8%A8%B1%E6%A8%A1%E6%93%AC%E8%A9%A6%E9%A8%93/id6741705706' },        pages: [
+        store: { label: 'App Store', url: 'https://apps.apple.com/us/app/%E5%85%8D%E8%A8%B1%E6%A8%A1%E6%93%AC%E8%A9%A6%E9%A8%93/id6741705706' },
+        store2: { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=jp.co.ouke.dlicense' },
+        pages: [
           { title: '本番と同じペースで', desc: '仮免は 30 分 50 問、本免は 50 分 95 問。○ か × をタップして解答します。本番形式の問題集 10 回分、イラスト問題を含む全 725 問を収録。', shot: 'images/drivelicense/02-quiz.webp' },
           { title: '間違えた問題は解説つきで自動保存', desc: '90 点以上で合格。採点後、間違えた問題は解説と一緒に「間違えた問題」へまとめられ、苦手なところだけを練習できます。', shot: 'images/drivelicense/03-explain.webp' },
           { title: '113 種類の標識を 5 つの分類で', desc: '警戒・規制・指示の標識と標示がひと目でわかります。ホームには毎日「今日の標識」が表示されるので、自然に覚えられます。', shot: 'images/drivelicense/04-signs.webp' },
@@ -632,10 +668,10 @@
       function renderDetails() {
         // 商店按钮：label 含 App Store / Google Play 时用对应徽章，其他商店退回普通按钮
         const STORE_BADGES = {
-          apple: { top: 'Download on the', name: 'App Store',
+          apple: { top: 'Available on the', name: 'App Store',
             icon: '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66ZM14.1 5.85c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.05-.51 2.68-1.28Z"/></svg>' },
           google: { top: 'GET IT ON', name: 'Google Play',
-            icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 2.4 13.6 12l-9.4 9.6c-.3-.2-.5-.6-.5-1.1V3.5c0-.5.2-.9.5-1.1Z" fill="#fff"/><path d="m16.9 8.7-3.3 3.3-9.4-9.6c.3-.2.8-.2 1.3.1l11.4 6.2Z" fill="#e6e6e6"/><path d="M16.9 15.3 5.5 21.5c-.5.3-1 .3-1.3.1l9.4-9.6 3.3 3.3Z" fill="#9a9a9a"/><path d="m20.4 13.2-3.5 2.1-3.3-3.3 3.3-3.3 3.5 2.1c.9.5.9 1.9 0 2.4Z" fill="#cfcfcf"/></svg>' },
+            icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.9 2.3 13.4 12l-9.5 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Z" fill="#2ea8f5"/><path d="m16.8 8.6-3.4 3.4-9.5-9.7c.4-.2.9-.2 1.4.1l11.5 6.2Z" fill="#3fc77a"/><path d="M16.8 15.4 5.3 21.6c-.5.3-1 .3-1.4.1l9.5-9.7 3.4 3.4Z" fill="#ec3f4b"/><path d="m20.5 13.3-3.7 2.1-3.4-3.4 3.4-3.4 3.7 2.1c1 .6 1 2 0 2.6Z" fill="#fcc419"/></svg>' },
         };
         const storeBtn = s => {
           if (!s) return '';
@@ -727,6 +763,57 @@
         });
       }
 
+      /* ===== お問い合わせフォーム =====
+         endpoint  表单服务的提交地址（Formspree 等，接收 JSON POST）。
+                   留空时退回 mailto：用表单内容生成邮件，打开访客的邮件软件。
+         email     接收邮件的地址，也显示在表单旁作为备用联系方式 */
+      const CONTACT = {
+        endpoint: '',            // 例: 'https://formspree.io/f/xxxxxxxx'
+        email: 'ou.ke.app@gmail.com',
+      };
+      function initContact() {
+        const form = document.getElementById('contact-form');
+        const mail = document.getElementById('contact-mail');
+        const msg = form.querySelector('.form-msg');
+        mail.href = `mailto:${CONTACT.email}`;
+        mail.textContent = CONTACT.email;
+        const showError = t => { msg.textContent = t; msg.hidden = false; };
+        form.addEventListener('submit', async e => {
+          e.preventDefault();
+          msg.hidden = true;
+          if (!form.checkValidity()) {
+            const bad = form.querySelector(':invalid');
+            showError(bad.type === 'email' && bad.value ? 'メールアドレスの形式をご確認ください。' : '必須項目をご入力ください。');
+            bad.focus();
+            return;
+          }
+          const data = Object.fromEntries(new FormData(form));
+          if (data._gotcha) return;
+          delete data._gotcha;
+          if (!CONTACT.endpoint) {
+            const body = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `■ ${k}\n${v}`).join('\n\n');
+            location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('【お問い合わせ】' + data['お名前'] + ' 様')}&body=${encodeURIComponent(body)}`;
+            return;
+          }
+          const btn = form.querySelector('button');
+          btn.disabled = true;
+          btn.textContent = '送信中…';
+          try {
+            const res = await fetch(CONTACT.endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ ...data, _replyto: data['メールアドレス'], _subject: '【お問い合わせ】' + data['お名前'] + ' 様' }),
+            });
+            if (!res.ok) throw new Error(res.status);
+            form.innerHTML = '<div class="form-done"><b>送信ありがとうございました</b><p>内容を確認のうえ、通常 24 時間以内にご返信します。</p></div>';
+          } catch {
+            btn.disabled = false;
+            btn.textContent = '送信する →';
+            showError(`送信できませんでした。お手数ですが ${CONTACT.email} まで直接ご連絡ください。`);
+          }
+        });
+      }
+
       // 首屏缩略图：少量时扇形排列，超过上限自动无限滚动
       function render() {
         const max = mobile.matches ? 3 : 5;
@@ -752,6 +839,7 @@
 
       render();
       renderDetails();
+      initContact();
       mobile.addEventListener('change', render);
     })();
   </script>
