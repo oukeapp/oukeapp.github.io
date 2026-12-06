@@ -113,25 +113,39 @@
     .win-bar span { margin-left: 10px; font-size: 11px; opacity: .55; }
     .win pre { padding: 6px 18px 18px; white-space: pre; font: inherit; }
 
-    /* 代码编辑器（右上，部分出屏） */
-    .deco-editor { right: -110px; top: 90px; width: 370px; background: #fff; color: #333; border: 1px solid var(--line); transform: rotate(6deg); box-shadow: 0 24px 48px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.04); }
-    .deco-editor .win-bar { background: #f7f7f6; border-bottom: 1px solid var(--line); }
-    .kw { color: #c2410c; } .an { color: #a16207; } .fn { color: var(--accent); } .st { color: var(--green); } .cm { color: #aaa; font-style: italic; } .nu { color: #7c3aed; }
+    /* 通知卡片（右上，部分出屏）：「每天想打开」的意象 */
+    .deco-notif { right: -20px; top: 100px; width: 360px; display: grid; gap: 10px; transform: rotate(6deg); }
+    .nt {
+      display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 18px;
+      background: rgba(255,255,255,.86); border: 1px solid var(--line); backdrop-filter: blur(12px);
+      box-shadow: 0 24px 48px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.04);
+    }
+    .nt + .nt { margin-left: 22px; opacity: .92; }
+    .nt img { width: 38px; height: 38px; border-radius: 10px; flex: none; }
+    .nt div { flex: 1; min-width: 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+    .nt .top { display: flex; justify-content: space-between; gap: 8px; }
+    .nt b { color: var(--ink); font-weight: 600; font-size: 13px; }
+    .nt small { color: var(--ink-3); font-size: 11.5px; }
 
     /* 终端（左中） */
     .deco-term { left: -70px; top: 540px; width: 300px; background: #fbfbfa; color: #333; border: 1px solid var(--line); transform: rotate(7deg); }
     .deco-term .win-bar { background: #f0f0ee; border-bottom: 1px solid var(--line); }
     .deco-term .p { color: var(--accent); } .deco-term .ok { color: var(--green); font-weight: 500; } .deco-term .dim { color: #999; }
 
-    /* Git 分支图（右下） */
-    .deco-git {
-      right: -40px; top: 560px; width: 280px; white-space: nowrap; z-index: 2; background: #fff; border: 1px solid var(--line); border-radius: 14px;
-      padding: 16px 18px; transform: rotate(-8deg); box-shadow: 0 24px 48px rgba(0,0,0,.10);
-      font-family: var(--mono); font-size: 12px; color: #444;
+    /* 配色卡（右下）：设计的意象 */
+    .deco-palette {
+      right: 0; top: 570px; width: 270px; z-index: 2; background: #fff; border: 1px solid var(--line); border-radius: 18px;
+      padding: 16px; transform: rotate(-8deg); box-shadow: 0 24px 48px rgba(0,0,0,.10);
     }
-    .deco-git .gl { display: flex; align-items: center; gap: 10px; height: 30px; }
-    .deco-git .h { color: #aaa; }
-    .deco-git .br { background: var(--accent-soft); color: var(--accent); border-radius: 4px; padding: 0 6px; font-size: 11px; }
+    .deco-palette .ph { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--ink-3); font-family: var(--mono); margin-bottom: 12px; }
+    .deco-palette .ph b { color: var(--ink); font-family: var(--font); font-size: 14px; font-weight: 600; }
+    .sw { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .sw i { display: block; height: 56px; border-radius: 10px; background: var(--c); }
+    .sw span { display: block; margin-top: 5px; font-family: var(--mono); font-size: 9.5px; color: var(--ink-3); text-align: center; }
+    .type { display: flex; align-items: flex-end; gap: 14px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+    .type .aa { font-size: 40px; font-weight: 700; line-height: 1; color: var(--ink); letter-spacing: -1px; }
+    .type .aa + .aa { font-weight: 400; color: var(--ink-2); }
+    .type small { margin-left: auto; font-size: 11px; color: var(--ink-3); font-family: var(--mono); text-align: right; line-height: 1.5; }
 
     /* 左下：PR 合并徽章 */
     .deco-pr {
@@ -210,9 +224,6 @@
     .feat-no i img { width: 100%; height: 100%; object-fit: cover; }
     .feature h3 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.15; letter-spacing: -.035em; text-wrap: balance; }
     .feat-desc { color: var(--ink-2); font-size: 17px; line-height: 1.75; margin-top: 20px; }
-    .feat-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
-    .feat-meta dt { font-size: 13px; color: var(--ink-3); margin-bottom: 6px; }
-    .feat-meta dd { font-size: 16px; font-weight: 600; }
     .feat-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
     /* 商店下载按钮：App Store / Google Play 徽章样式 */
     .store-btn {
@@ -358,17 +369,17 @@
     @media (max-width: 1180px) {
       .deco { scale: .7; opacity: .9; z-index: 0 !important; }
       .deco-keys { left: -10px; top: 100px; transform-origin: top left; }
-      .deco-editor { right: -150px; top: 70px; transform-origin: top right; }
+      .deco-notif { right: -70px; top: 70px; transform-origin: top right; }
       .deco-term { left: -140px; top: 470px; }
-      .deco-git { right: -110px; top: 500px; }
+      .deco-palette { right: -60px; top: 500px; transform-origin: top right; }
       .deco-pr { display: none; }
     }
     @media (max-width: 720px) {
       .deco { scale: .5; }
       .deco-keys { left: -46px; top: 56px; }
-      .deco-editor { right: -150px; top: 10px; }
+      .deco-notif { right: -150px; top: 10px; }
       .deco-term { left: -150px; top: 330px; }
-      .deco-git { right: -125px; top: 350px; }
+      .deco-palette { right: -125px; top: 350px; }
     }
     @media (max-width: 960px) {
       .split { grid-template-columns: 1fr; }
@@ -378,7 +389,6 @@
       .nav { gap: 12px; }
       .hero { padding-top: 72px; }
       .lead br { display: none; }
-      .feat-meta { grid-template-columns: 1fr 1fr; }
       /* 商店徽章：手机上两个并排一行，缩小尺寸 */
       .feat-actions { flex-wrap: nowrap; gap: 10px; }
       .store-btn { min-width: 0; flex: 0 1 auto; gap: 8px; padding: 7px 14px 7px 10px; border-radius: 8px; }
@@ -422,15 +432,16 @@
         <span class="key wide">git push</span>
       </div>
 
-      <!-- 右上：Compose 代码编辑器 -->
-      <div class="deco deco-editor win" aria-hidden="true">
-        <div class="win-bar"><i></i><i></i><i></i><span>HomeScreen.kt</span></div>
-<pre><span class="an">@Composable</span>
-<span class="kw">fun</span> <span class="fn">HomeScreen</span>(state: <span class="fn">UiState</span>) {
-  <span class="kw">if</span> (state.isPro) <span class="fn">ProBadge</span>()
-  <span class="kw">else</span> <span class="fn">Paywall</span>(onBuy = ::<span class="fn">purchase</span>)
-}
-<span class="cm">// commonMain · Android + iOS</span></pre>
+      <!-- 右上：App 通知 -->
+      <div class="deco deco-notif" aria-hidden="true">
+        <div class="nt"><img src="images/stickyword/icon.png" alt="" /><div>
+          <div class="top"><b>StickyWord</b><small>いま</small></div>
+          今日の付箋が 10 枚届きました
+        </div></div>
+        <div class="nt"><img src="images/jumpbox/icon.png" alt="" /><div>
+          <div class="top"><b>Jump Box</b><small>2 時間前</small></div>
+          あと少しでベスト更新！
+        </div></div>
       </div>
 
       <!-- 左中：终端 -->
@@ -445,24 +456,17 @@
 <span class="p">$</span> <span style="background:#333;color:#333">_</span></pre>
       </div>
 
-      <!-- 右下：Git 分支图 -->
-      <div class="deco deco-git" aria-hidden="true">
-        <svg width="40" height="150" viewBox="0 0 40 150" style="position:absolute;left:14px;top:16px" fill="none">
-          <path d="M10 15 V135" stroke="#1a7cf5" stroke-width="2.5"/>
-          <path d="M10 105 C10 85 28 85 28 65 V45 C28 25 10 25 10 15" stroke="#8250df" stroke-width="2.5"/>
-          <circle cx="10" cy="15" r="5" fill="#fff" stroke="#1a7cf5" stroke-width="2.5"/>
-          <circle cx="28" cy="45" r="5" fill="#fff" stroke="#8250df" stroke-width="2.5"/>
-          <circle cx="28" cy="75" r="5" fill="#fff" stroke="#8250df" stroke-width="2.5"/>
-          <circle cx="10" cy="105" r="5" fill="#fff" stroke="#1a7cf5" stroke-width="2.5"/>
-          <circle cx="10" cy="135" r="5" fill="#fff" stroke="#1a7cf5" stroke-width="2.5"/>
-        </svg>
-        <div style="padding-left:44px">
-          <div class="gl"><span class="h">a1f9c2</span> release v2.0 <span class="br">main</span></div>
-          <div class="gl"><span class="h">7be014</span> feat: paywall</div>
-          <div class="gl"><span class="h">c33d8a</span> fix: iOS restore</div>
-          <div class="gl"><span class="h">90ae71</span> chore: bump deps</div>
-          <div class="gl"><span class="h">4d2b6f</span> init commonMain</div>
+      <!-- 右下：配色卡 -->
+      <div class="deco deco-palette" aria-hidden="true">
+        <div class="ph"><b>Palette</b><span>5 apps</span></div>
+        <div class="sw">
+          <div><i style="--c:#b7791f"></i><span>B7791F</span></div>
+          <div><i style="--c:#0891b2"></i><span>0891B2</span></div>
+          <div><i style="--c:#ff6b4a"></i><span>FF6B4A</span></div>
+          <div><i style="--c:#16a37f"></i><span>16A37F</span></div>
+          <div><i style="--c:#9a8414"></i><span>9A8414</span></div>
         </div>
+        <div class="type"><span class="aa">Aa</span><span class="aa">あ</span><small>Inter<br>Hiragino</small></div>
       </div>
 
       <!-- 左下：PR 合并 -->
@@ -558,7 +562,6 @@
        color    主色：缩略图占位色、作品编号和背景光晕都用它
        tagline  一句话标题（详情大标题）
        desc     详细介绍，2–3 句
-       platform / tech / role  平台 / 技术 / 角色
        store    主按钮 { label: 'Google Play', url: '...' }
        store2   可选，第二个商店按钮（线框样式），格式同 store
        pages    滚动叙事的分页：[{ title, desc, shot? }]，每页对应手机上的一屏；
@@ -573,7 +576,6 @@
         shot: 'images/stickyword/00-cover.webp',
         tagline: '毎朝、デスクに新しい単語が貼ってある',
         desc: '日本語の単語を一枚ずつ付箋にしてデスクに貼るアプリ。1 日 10 枚だけ届き、気に入った単語はバインダーへ。忘れかけたころに自分から戻ってきます。完全オフライン・登録不要・広告なし。',
-        platform: 'iOS · Android', tech: 'Kotlin Multiplatform · Compose', role: 'デザイン + 開発',
         store: { label: 'App Store', url: 'https://apps.apple.com/us/app/stickyword-japanese-jlpt/id6804211430' },
         store2: { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=jp.co.oukeapp.stickyword' },
         pages: [
@@ -588,7 +590,6 @@
         shot: 'images/localvault/00-cover.webp',
         tagline: '自分のスマホの中だけにある、プライベートな金庫',
         desc: 'メモ、ID とパスワード、写真、リンクをコレクションごとにすりガラスのフォルダへ。すべての内容は端末内で AES-256 暗号化され、アカウント登録もクラウドへのアップロードもありません。',
-        platform: 'iOS · Android', tech: 'Kotlin Multiplatform · Compose', role: 'デザイン + 開発',
         store: { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=jp.co.oukeapp.localvault' },
         pages: [
           { title: '4 種類の大切な情報を、ひとつの場所に', desc: 'メモ・アカウント・画像・リンクにはそれぞれ色があり、ホームで色をタップするだけで新規作成。メニューを探す必要はありません。', shot: 'images/localvault/01-types.webp' },
@@ -602,7 +603,6 @@
         shot: 'images/jumpbox/01-cover.webp',
         tagline: '長押しでためて、離してジャンプ',
         desc: '指 1 本で遊べるジャンプゲーム。次のブロックのど真ん中を狙って、机の上から月まで跳んでいこう。',
-        platform: 'iOS · Android', tech: 'Kotlin Multiplatform · Compose', role: 'デザイン + 開発',
         store: { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=jp.co.oukeapp.jump' },
         pages: [
           { title: '指 1 本で遊べる', desc: '長く押すほど遠くへ跳び、ど真ん中に着地すればパーフェクト。パーフェクトを続けると FEVER が発動し、スコアが 2 倍に。', shot: 'images/jumpbox/03-charge.webp' },
@@ -616,7 +616,6 @@
         shot: 'images/drivelicense/01-home.webp',
         tagline: '運転免許の学科試験対策を、スマホひとつで',
         desc: '仮免・本免の両方に対応した学科の模擬試験アプリ。問題数・制限時間・採点方法は本番と同じなので、すき間時間にくり返し練習できます。登録不要ですぐ使えます。',
-        platform: 'iOS · Android', tech: 'Kotlin Multiplatform · Compose', role: 'デザイン + 開発',
         store: { label: 'App Store', url: 'https://apps.apple.com/us/app/%E5%85%8D%E8%A8%B1%E6%A8%A1%E6%93%AC%E8%A9%A6%E9%A8%93/id6741705706' },
         store2: { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=jp.co.ouke.dlicense' },
         pages: [
@@ -631,12 +630,9 @@
         shot: 'images/yomu/01-home.webp',
         tagline: '毎日 3 本、日本語の短い文章を読む',
         desc: '1〜2 分で読める日本語の文章が毎日 3 本届くリーディングアプリ。ふりがな・対訳・全文音声つきで、わからない単語はタップして辞書を引き、そのまま単語帳へ。現在開発中です。',
-        platform: 'iOS · Android', tech: 'Kotlin Multiplatform · Compose', role: 'デザイン + 開発',
         pages: [
-          { title: '今日の 3 本が、ホームに届く', desc: '文字数と読了時間の目安つきで、1〜2 分で読み終わる短い文章。過去の記事は日付ごとにさかのぼれ、途中まで読んだ記事は続きから再開。気に入った記事は本棚に残せます。', shot: 'images/yomu/01-home.webp' },
-          { title: 'ふりがなと訳を、一文ずつ', desc: '記事ごとに JLPT レベルを表示。ふりがなはワンタップで切り替えられ、訳（中国語・英語）は各文のすぐ下に。訳を隠して自力で読むことも、本文の文字サイズを 3 段階で変えることもできます。', shot: 'images/yomu/02-reader.webp' },
-          { title: '聞きながら、目で追う', desc: '全文に音声つき。読み上げ中の一文が浮かび上がり、その訳も一緒に表示されます。速度を落としたり一文ずつ前後に移動したり、画面上の好きな文から再生を始めることも。', shot: 'images/yomu/03-listen.webp' },
-          { title: 'タップで辞書、そのまま単語帳へ', desc: '点線のついた単語をタップすると、読み・JLPT レベル・品詞・中国語と英語の意味・例文と発音を表示。保存した単語は単語帳で、最近の順・五十音順に並べ替えたり検索したりできます。', shot: 'images/yomu/04-word.webp' },
+          { title: 'ふりがなと訳を、一文ずつ', desc: '記事ごとに JLPT レベルと読了時間の目安を表示。ふりがなはワンタップで切り替えられ、訳（中国語・英語）は各文のすぐ下に。全文に音声がつき、読み上げ中の一文を目で追えます。速度を落とすことも、好きな文から再生することもできます。', shot: 'images/yomu/02-listen.webp' },
+          { title: 'タップで辞書、そのまま単語帳へ', desc: '点線のついた単語をタップすると、読み・品詞・中国語と英語の意味・例文と発音を表示。保存した単語は単語帳にたまり、並べ替えや検索もできます。気に入った記事は本棚に残せます。', shot: 'images/yomu/03-word.webp' },
         ],
       },
     ];
@@ -698,13 +694,11 @@
           const pages = a.pages || [];
           const total = pages.length;
           const screens = [screenOf(a), ...pages.map((p, k) => pageScreen(a, p, k))];
-          const meta = [['対応 OS', a.platform], ['技術', a.tech], ['担当', a.role]].filter(m => m[1]);
           const intro = `<section class="step on">
               <div class="feat-no rv" style="--d:0"><i>${iconOf(a)}</i>作品 ${no} · ${esc(a.name)}${a.status ? `<em class="status-tag">${esc(a.status)}</em>` : ''}</div>
               <h3 class="rv" style="--d:1">${esc(a.tagline || a.name)}</h3>
               ${a.desc ? `<p class="feat-desc rv" style="--d:2">${esc(a.desc)}</p>` : ''}
-              ${meta.length ? `<dl class="feat-meta rv" style="--d:3">${meta.map(m => `<div><dt>${m[0]}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl>` : ''}
-              <div class="feat-actions rv" style="--d:4">
+              <div class="feat-actions rv" style="--d:3">
                 ${a.status && !a.store ? `<span class="btn-line soon">${esc(a.status)} · 近日公開</span>` : ''}
                 ${storeBtn(a.store)}
                 ${storeBtn(a.store2)}
