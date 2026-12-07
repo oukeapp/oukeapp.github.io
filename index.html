@@ -132,29 +132,16 @@
     .deco-term .win-bar { background: #f0f0ee; border-bottom: 1px solid var(--line); }
     .deco-term .p { color: var(--accent); } .deco-term .ok { color: var(--green); font-weight: 500; } .deco-term .dim { color: #999; }
 
-    /* 配色卡（右下）：设计的意象 */
-    .deco-palette {
-      right: 0; top: 570px; width: 270px; z-index: 2; background: #fff; border: 1px solid var(--line); border-radius: 18px;
-      padding: 16px; transform: rotate(-8deg); box-shadow: 0 24px 48px rgba(0,0,0,.10);
+    /* 右下：发布标签 */
+    .deco-release {
+      right: 4%; top: 640px; display: flex; z-index: 2; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line);
+      border-radius: 999px; padding: 10px 14px 10px 16px; transform: rotate(-6deg); box-shadow: 0 16px 32px rgba(0,0,0,.08);
+      font-size: 14px; font-weight: 500; white-space: nowrap;
     }
-    .deco-palette .ph { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--ink-3); font-family: var(--mono); margin-bottom: 12px; }
-    .deco-palette .ph b { color: var(--ink); font-family: var(--font); font-size: 14px; font-weight: 600; }
-    .sw { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-    .sw i { display: block; height: 56px; border-radius: 10px; background: var(--c); }
-    .sw span { display: block; margin-top: 5px; font-family: var(--mono); font-size: 9.5px; color: var(--ink-3); text-align: center; }
-    .type { display: flex; align-items: flex-end; gap: 14px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
-    .type .aa { font-size: 40px; font-weight: 700; line-height: 1; color: var(--ink); letter-spacing: -1px; }
-    .type .aa + .aa { font-weight: 400; color: var(--ink-2); }
-    .type small { margin-left: auto; font-size: 11px; color: var(--ink-3); font-family: var(--mono); text-align: right; line-height: 1.5; }
-
-    /* 左下：PR 合并徽章 */
-    .deco-pr {
-      left: 3%; top: 830px; display: flex; z-index: 2; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line);
-      border-radius: 999px; padding: 10px 16px 10px 10px; transform: rotate(-6deg); box-shadow: 0 16px 32px rgba(0,0,0,.08);
-      font-size: 14px; font-weight: 500;
-    }
-    .deco-pr b { width: 28px; height: 28px; border-radius: 50%; background: #8250df; display: grid; place-items: center; }
-    .deco-pr small { color: var(--ink-3); font-family: var(--mono); font-weight: 400; }
+    .deco-release .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(47,158,68,.15); }
+    .deco-release b { font-weight: 600; color: var(--ink); }
+    .deco-release .plats { display: flex; align-items: center; gap: 8px; padding-left: 10px; border-left: 1px solid var(--line); color: var(--ink-2); }
+    .deco-release .plats svg:last-child { color: #3ddc84; }
 
     /* ---------- App 缩略图展示（数据驱动，见底部 APPS） ----------
        ≤ 5 个（手机端 ≤ 3 个）：扇形排列；更多：自动无限滚动，悬停暂停 */
@@ -371,15 +358,14 @@
       .deco-keys { left: -10px; top: 100px; transform-origin: top left; }
       .deco-notif { right: -70px; top: 70px; transform-origin: top right; }
       .deco-term { left: -140px; top: 470px; }
-      .deco-palette { right: -60px; top: 500px; transform-origin: top right; }
-      .deco-pr { display: none; }
+      .deco-release { right: -20px; top: 520px; transform-origin: top right; }
     }
     @media (max-width: 720px) {
       .deco { scale: .5; }
       .deco-keys { left: -46px; top: 56px; }
       .deco-notif { right: -150px; top: 10px; }
       .deco-term { left: -150px; top: 330px; }
-      .deco-palette { right: -125px; top: 350px; }
+      .deco-release { right: -60px; top: 360px; }
     }
     @media (max-width: 960px) {
       .split { grid-template-columns: 1fr; }
@@ -456,23 +442,13 @@
 <span class="p">$</span> <span style="background:#333;color:#333">_</span></pre>
       </div>
 
-      <!-- 右下：配色卡 -->
-      <div class="deco deco-palette" aria-hidden="true">
-        <div class="ph"><b>Palette</b><span>5 apps</span></div>
-        <div class="sw">
-          <div><i style="--c:#b7791f"></i><span>B7791F</span></div>
-          <div><i style="--c:#0891b2"></i><span>0891B2</span></div>
-          <div><i style="--c:#ff6b4a"></i><span>FF6B4A</span></div>
-          <div><i style="--c:#16a37f"></i><span>16A37F</span></div>
-          <div><i style="--c:#9a8414"></i><span>9A8414</span></div>
-        </div>
-        <div class="type"><span class="aa">Aa</span><span class="aa">あ</span><small>Inter<br>Hiragino</small></div>
-      </div>
-
-      <!-- 左下：PR 合并 -->
-      <div class="deco deco-pr" aria-hidden="true">
-        <b><svg width="14" height="14" viewBox="0 0 16 16" fill="#fff"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0v5.256a2.25 2.25 0 1 0 1.5 0V9.5A2.5 2.5 0 0 0 7.5 12h2.128a2.25 2.25 0 1 0 0-1.5H7.5a1 1 0 0 1-1-1V5.372Z"/></svg></b>
-        Merged #128 <small>+342 −87</small>
+      <!-- 右下：发布标签（一套代码，双平台发布） -->
+      <div class="deco deco-release" aria-hidden="true">
+        <span class="dot"></span><b>v2.4 リリース</b>
+        <span class="plats">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 1.43c0 1.14-.42 2.2-1.25 3.07-.85.9-1.98 1.42-3.1 1.33-.03-1.1.47-2.24 1.27-3.06.85-.88 2.11-1.4 3.08-1.34ZM20.5 17.1c-.55 1.27-.82 1.84-1.53 2.96-.99 1.56-2.39 3.5-4.12 3.51-1.54.02-1.94-1-4.03-.99-2.09.01-2.53 1.01-4.07 1-1.73-.02-3.05-1.77-4.04-3.33C-.07 15.92-.37 10.86 1.4 8.16c1.26-1.92 3.24-3.04 5.1-3.04 1.9 0 3.09 1.04 4.66 1.04 1.52 0 2.45-1.04 4.65-1.04 1.66 0 3.42.9 4.67 2.46-4.1 2.25-3.44 8.1.02 9.52Z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.66-.38l-1.87 3.23A11.4 11.4 0 0 0 12 8.1c-1.77 0-3.43.38-4.91 1.05L5.22 5.92a.38.38 0 1 0-.66.38L6.4 9.48C3.3 11.17 1.17 14.3.9 18h22.2c-.27-3.7-2.4-6.83-5.5-8.52ZM7 15.25a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>
+        </span>
       </div>
 
       <span class="badge"><span class="dot"></span>お仕事受付中</span>
@@ -485,19 +461,12 @@
 
     <!-- 作品：由底部脚本按 APPS 数据渲染 -->
     <section class="block" id="work">
-      <div class="work-head">
-        <div>
-          <div class="eyebrow">// 01 · 作品</div>
-          <h2>これまでに作ったアプリ</h2>
-        </div>
-        <p>どれも自分が欲しいものから出発し、デザインから開発、リリースまで一人で手がけています。</p>
-      </div>
       <div id="app-details"></div>
     </section>
 
     <!-- 关于 -->
     <section class="block" id="about">
-      <div class="eyebrow">// 02 · プロフィール</div>
+      <div class="eyebrow">// 01 · プロフィール</div>
       <h2>はじめまして、OukeApp です</h2>
       <div class="split">
         <div class="about">
@@ -517,7 +486,7 @@
 
     <!-- 文章 -->
     <section class="block" id="writing">
-      <div class="eyebrow">// 03 · 記事</div>
+      <div class="eyebrow">// 02 · 記事</div>
       <h2>最近の記事</h2>
       <div class="writing">
         <a href="#"><span class="t">KMP の共通コードで Android と iOS のアプリ内課金を実装する</span><time>2026-11</time></a>
@@ -572,31 +541,6 @@
        status   可选，如 '開発中'：名称旁显示状态标签，并以「近日公開」代替商店按钮 */
     const APPS = [
       {
-        name: 'StickyWord', color: '#b7791f', icon: 'images/stickyword/icon.png',
-        shot: 'images/stickyword/01-today.webp',
-        tagline: '毎朝、デスクに新しい単語が貼ってある',
-        desc: '日本語の単語を一枚ずつ付箋にしてデスクに貼るアプリ。毎日 10 枚、読み・品詞・意味・例文を 1 枚にまとめた付箋が届きます。単語帳は JLPT N1〜N5・日常会話・ビジネスの 7 冊、計約 9,000 語。意味は中国語・英語・韓国語・ベトナム語から選べます。完全オフライン・登録不要・広告なし。',
-        store: { label: 'App Store', url: 'https://apps.apple.com/us/app/stickyword-japanese-jlpt/id6804211430' },
-        store2: { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=jp.co.oukeapp.stickyword' },
-        pages: [
-          { title: '気になる単語は、貼って残す', desc: 'しおりをタップするとバインダーに保存。よく見る単語は上部にピン留めでき、それ以外は月ごとに整理。五十音順の並べ替えや 4 言語横断の検索にも対応しています。', shot: 'images/stickyword/03-saved.webp' },
-          { title: '忘れかけたころに、戻ってくる', desc: '覚えた単語はデスクからワンタップで外し、残りは寝る前の復習へ。カードをめくって、思い出せたら右へ、自信がなければ左へスワイプ。しっかり覚えた単語ほど次に出会うのは先に（1 日〜6 か月）、覚えきれていない単語は早めに戻ってきます。', shot: 'images/stickyword/04-review.webp' },
-        ],
-      },
-      {
-        name: 'LocalVault', color: '#0891b2', icon: 'images/localvault/icon.png',
-        shot: 'images/localvault/00-cover.webp',
-        tagline: '自分のスマホの中だけにある、プライベートな金庫',
-        desc: 'メモ、ID とパスワード、写真、リンクをコレクションごとにすりガラスのフォルダへ。すべての内容は端末内で AES-256 暗号化され、アカウント登録もクラウドへのアップロードもありません。',
-        store: { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=jp.co.oukeapp.localvault' },
-        pages: [
-          { title: '4 種類の大切な情報を、ひとつの場所に', desc: 'メモ・アカウント・画像・リンクにはそれぞれ色があり、ホームで色をタップするだけで新規作成。メニューを探す必要はありません。', shot: 'images/localvault/01-types.webp' },
-          { title: 'ID とパスワードがすぐ見つかる', desc: 'ログイン ID とパスワードを分けて表示し、横のボタンでワンタップコピー。銀行やクレジットカードのアカウントは専用のコレクションにまとめられます。', shot: 'images/localvault/02-accounts.webp' },
-          { title: 'コレクションで整理、混ぜて入れても OK', desc: 'ひとつのコレクションにメモとアカウントを一緒に入れられます。たとえば「仕事」に議事録と社内システムのログイン情報をまとめて。', shot: 'images/localvault/03-collection.webp' },
-          { title: 'あなただけが知っているパスコード', desc: '6 桁のパスコードでロックし、初回解除後は指紋認証や Face ID も使えます。データは端末内に暗号化して保存。アカウントもクラウドもありません。', shot: 'images/localvault/04-security.webp' },
-        ],
-      },
-      {
         name: 'Jump Box', color: '#ff6b4a', icon: 'images/jumpbox/icon.png',
         shot: 'images/jumpbox/01-cover.webp',
         tagline: '長押しでためて、離してジャンプ',
@@ -609,17 +553,38 @@
         ],
       },
       {
+        name: 'StickyWord', color: '#b7791f', icon: 'images/stickyword/icon.png',
+        shot: 'images/stickyword/01-today.webp',
+        tagline: '毎朝、デスクに新しい単語が貼ってある',
+        desc: '日本語の単語を一枚ずつ付箋にしてデスクに貼るアプリ。毎日 10 枚、読み・品詞・意味・例文を 1 枚にまとめた付箋が届きます。単語帳は JLPT N1〜N5・日常会話・ビジネスの 7 冊、計約 9,000 語。意味は中国語・英語・韓国語・ベトナム語から選べます。完全オフライン・登録不要・広告なし。',
+        store: { label: 'App Store', url: 'https://apps.apple.com/us/app/stickyword-japanese-jlpt/id6804211430' },
+        store2: { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=jp.co.oukeapp.stickyword' },
+        pages: [
+          { title: '気になる単語は、貼って残す', desc: 'しおりをタップするとバインダーに保存。よく見る単語は上部にピン留めでき、それ以外は月ごとに整理。五十音順の並べ替えや 4 言語横断の検索にも対応しています。', shot: 'images/stickyword/03-saved.webp' },
+          { title: '忘れかけたころに、戻ってくる', desc: '覚えた単語はデスクからワンタップで外し、残りは寝る前の復習へ。カードをめくって、思い出せたら右へ、自信がなければ左へスワイプ。しっかり覚えた単語ほど次に出会うのは先に（1 日〜6 か月）、覚えきれていない単語は早めに戻ってきます。', shot: 'images/stickyword/04-review.webp' },
+        ],
+      },
+      {
         name: '免許模擬試験', color: '#16a37f', icon: 'images/drivelicense/icon.png',
         shot: 'images/drivelicense/01-home.webp',
         tagline: '運転免許の学科試験対策を、スマホひとつで',
-        desc: '仮免・本免の両方に対応した学科の模擬試験アプリ。問題数・制限時間・採点方法は本番と同じなので、すき間時間にくり返し練習できます。登録不要ですぐ使えます。',
+        desc: '仮免・本免の両方に対応した学科の模擬試験アプリ。仮免は 30 分 50 問、本免は 50 分 95 問、90 点以上で合格と、問題数・制限時間・採点方法は本番と同じ。イラスト問題を含む全 725 問・10 回分を収録し、登録不要ですぐ使えます。',
         store: { label: 'App Store', url: 'https://apps.apple.com/us/app/%E5%85%8D%E8%A8%B1%E6%A8%A1%E6%93%AC%E8%A9%A6%E9%A8%93/id6741705706' },
         store2: { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=jp.co.ouke.dlicense' },
         pages: [
-          { title: '本番と同じペースで', desc: '仮免は 30 分 50 問、本免は 50 分 95 問。○ か × をタップして解答します。本番形式の問題集 10 回分、イラスト問題を含む全 725 問を収録。', shot: 'images/drivelicense/02-quiz.webp' },
-          { title: '間違えた問題は解説つきで自動保存', desc: '90 点以上で合格。採点後、間違えた問題は解説と一緒に「間違えた問題」へまとめられ、苦手なところだけを練習できます。', shot: 'images/drivelicense/03-explain.webp' },
-          { title: '113 種類の標識を 5 つの分類で', desc: '警戒・規制・指示の標識と標示がひと目でわかります。ホームには毎日「今日の標識」が表示されるので、自然に覚えられます。', shot: 'images/drivelicense/04-signs.webp' },
-          { title: '学科教習 27 項目', desc: '第 1 段階 14 項目、第 2 段階 13 項目。教習所の進み具合に合わせて練習内容を切り替えられます。', shot: 'images/drivelicense/05-lessons.webp' },
+          { title: '間違えた問題は、解説つきで自動保存', desc: '○ か × をタップして解答し、終わったらすぐ採点。間違えた問題は解説と一緒に「間違えた問題」へまとめられるので、苦手なところだけをくり返し練習できます。', shot: 'images/drivelicense/03-explain.webp' },
+          { title: '標識 113 種類と、学科教習 27 項目', desc: '警戒・規制・指示の標識と標示を 5 つの分類で一覧でき、ホームには毎日「今日の標識」が表示されます。学科教習は第 1 段階 14 項目・第 2 段階 13 項目で、教習所の進み具合に合わせて練習内容を切り替えられます。', shot: 'images/drivelicense/04-signs.webp' },
+        ],
+      },
+      {
+        name: 'LocalVault', color: '#0891b2', icon: 'images/localvault/icon.png',
+        shot: 'images/localvault/00-cover.webp',
+        tagline: '自分のスマホの中だけにある、プライベートな金庫',
+        desc: 'メモ、ID とパスワード、写真、リンクの 4 種類を、コレクションごとにすりガラスのフォルダへ。6 桁のパスコードでロックし、指紋認証や Face ID でも解除できます。すべての内容は端末内で AES-256 暗号化され、アカウント登録もクラウドへのアップロードもありません。',
+        store: { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=jp.co.oukeapp.localvault' },
+        pages: [
+          { title: 'ID とパスワードが、すぐ見つかる', desc: '4 種類の情報にはそれぞれ色があり、ホームで色をタップするだけで新規作成。アカウントはログイン ID とパスワードを分けて表示し、横のボタンでワンタップコピー。銀行やクレジットカードは専用のコレクションにまとめられます。', shot: 'images/localvault/02-accounts.webp' },
+          { title: 'コレクションで整理、混ぜて入れても OK', desc: 'ひとつのコレクションにメモとアカウントを一緒に入れられます。たとえば「仕事」に議事録と社内システムのログイン情報をまとめて。', shot: 'images/localvault/03-collection.webp' },
         ],
       },
       {
