@@ -264,33 +264,25 @@
     .ps-row b { width: 28px; height: 28px; border-radius: 8px; background: color-mix(in srgb, var(--c) 25%, #fff); flex: none; }
     .ps-row i { height: 6px; border-radius: 3px; background: #e6e6e3; flex: 1; }
 
-    /* 分页容器：电脑端 display: contents，不影响竖向叙事；手机端变成横向滑动卡片 */
+    /* 手机端截图行：电脑端隐藏（电脑端用右侧固定手机展示） */
     .steps-rail { display: contents; }
-    .step-phone, .rail-dots { display: none; }
+    .shots-row { display: none; }
     @media (max-width: 960px) {
       .story { grid-template-columns: 1fr; gap: 0; }
       .story-media { display: none; }
       .step { min-height: 0; opacity: 1; padding: 32px 0 8px; }
-      .step-phone { display: block; width: 180px; aspect-ratio: 9 / 19; margin: 28px auto 0; padding: 6px; border-radius: 30px; background: #151515; box-shadow: 0 20px 40px rgba(0,0,0,.14); }
-      .step-phone .screen { border-radius: 24px; }
       .work-head { grid-template-columns: 1fr; gap: 16px; }
 
-      .steps-rail {
-        display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
-        margin: 8px -16px 0; padding: 4px 16px 12px; scrollbar-width: none;
-      }
-      .steps-rail::-webkit-scrollbar { display: none; }
-      .steps-rail .step {
-        flex: 0 0 min(280px, 78vw); scroll-snap-align: center; padding: 20px; border-radius: 22px;
-        background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(0,0,0,.03);
-        display: flex; flex-direction: column; justify-content: flex-start;
-      }
-      .steps-rail .step-phone { order: -1; width: 150px; margin: 0 auto 18px; }
-      .steps-rail .step h4 { font-size: 20px; margin-top: 8px; }
-      .steps-rail .step p { font-size: 15px; line-height: 1.65; margin-top: 8px; }
-      .rail-dots { display: flex; justify-content: center; gap: 6px; padding: 6px 0 24px; }
-      .rail-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--ink-3); opacity: .35; transition: width .3s, opacity .3s, background .3s; }
-      .rail-dots i.on { width: 18px; opacity: 1; background: var(--c); }
+      /* 所有截图同屏并排一行 */
+      .shots-row { display: flex; justify-content: center; gap: 10px; margin-top: 24px; }
+      .shots-row .step-phone { flex: 0 1 140px; min-width: 0; aspect-ratio: 9 / 19; padding: 4px; border-radius: 20px; background: #151515; box-shadow: 0 14px 28px rgba(0,0,0,.14); }
+      .shots-row .step-phone .screen { border-radius: 16px; }
+
+      /* 功能说明：图片下方依次列出 */
+      .steps-rail { display: block; margin-top: 8px; }
+      .steps-rail .step { padding: 20px 0 0; }
+      .steps-rail .step h4 { font-size: 20px; margin-top: 6px; }
+      .steps-rail .step p { font-size: 15px; line-height: 1.65; margin-top: 8px; max-width: none; }
     }
 
     /* 介绍段进场：依次上浮 */
@@ -666,20 +658,19 @@
                 ${storeBtn(a.store2)}
                 ${a.notes ? `<a class="btn-line" href="${esc(a.notes)}">開発メモ</a>` : ''}
               </div>
-              ${total ? '' : `<div class="step-phone">${screens[0]}</div>`}
             </section>`;
+          // 手机端：所有截图同屏并排一行
+          const shotsRow = `<div class="shots-row" aria-hidden="true">${screens.map(sc => `<div class="step-phone">${sc}</div>`).join('')}</div>`;
           const steps = pages.map((p, k) => `<section class="step">
               <div class="step-no">${String(k + 1).padStart(2, '0')} <span>/ ${String(total).padStart(2, '0')}</span></div>
               <h4>${esc(p.title || '')}</h4>
               ${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
-              <div class="step-phone">${screens[k + 1]}</div>
             </section>`).join('');
           const dots = screens.length > 1
             ? `<div class="dots">${screens.map((_, k) => `<button type="button" aria-label="${k + 1} 画面目"${k ? '' : ' class="on"'}></button>`).join('')}</div>` : '';
           return `<article class="feature${i % 2 ? ' flip' : ''}" id="app-${i + 1}" style="--c:${esc(a.color || '#111')}">
             <div class="story">
-              <div class="story-text">${intro}${total ? `<div class="steps-rail">${steps}</div>
-                <div class="rail-dots" aria-hidden="true">${pages.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}</div>
+              <div class="story-text">${intro}${shotsRow}${total ? `<div class="steps-rail">${steps}</div>` : ''}</div>
               <div class="story-media"><div class="feat-media">
                 <div class="feat-phone" aria-hidden="true">${screens.map((sc, k) => `<div class="layer${k ? '' : ' on'}">${sc}</div>`).join('')}</div>
                 ${dots}
@@ -708,24 +699,6 @@
           }), { rootMargin: '-50% 0px -50% 0px' });
           steps.forEach(st => io.observe(st));
           dots.forEach((d, k) => d.addEventListener('click', () => steps[k].scrollIntoView({ behavior: 'smooth', block: 'center' })));
-
-          // 手机端横向滑动：按滚动位置更新下方指示点
-          const rail = feature.querySelector('.steps-rail');
-          const railDots = [...feature.querySelectorAll('.rail-dots i')];
-          if (rail && railDots.length) {
-            let ticking = false;
-            rail.addEventListener('scroll', () => {
-              if (ticking) return; ticking = true;
-              requestAnimationFrame(() => {
-                const cards = [...rail.children];
-                const mid = rail.scrollLeft + rail.clientWidth / 2;
-                let k = 0, best = Infinity;
-                cards.forEach((c, j) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < best) { best = d; k = j; } });
-                railDots.forEach((el, j) => el.classList.toggle('on', j === k));
-                ticking = false;
-              });
-            }, { passive: true });
-          }
         });
       }
 
